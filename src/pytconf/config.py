@@ -180,7 +180,10 @@ class PytconfConf:
         print()
 
     def process_flags(
-        self, select: FunctionData, flags: dict[str, str], errors: ErrorsCollector,
+        self,
+        select: FunctionData,
+        flags: dict[str, str],
+        errors: ErrorsCollector,
     ) -> None:
         # set the flags into the "default" field and collect unknown flags
         unknown_flags = []
@@ -194,7 +197,7 @@ class PytconfConf:
             try:
                 v = param.s2t_generate_from_default(value[1:]) if edit else param.s2t(value)
                 setattr(config, flag_raw, v)
-            except (ValueError, AssertionError, TypeError, AttributeError, KeyError, IndexError):
+            except ValueError, AssertionError, TypeError, AttributeError, KeyError, IndexError:
                 errors.add_error(f"could not convert [{flag_raw}]")
         if unknown_flags:
             all_unknown_flags = ",".join(unknown_flags)
@@ -207,11 +210,9 @@ class PytconfConf:
                 if param.required and name not in flags:
                     missing_parameters.append(name)
         if missing_parameters:
-            noun_formatted=noun("parameter", len(missing_parameters))
+            noun_formatted = noun("parameter", len(missing_parameters))
             all_missing_parameters = ",".join(missing_parameters)
-            errors.add_error(
-                f"missing {noun_formatted} [{all_missing_parameters}]"
-            )
+            errors.add_error(f"missing {noun_formatted} [{all_missing_parameters}]")
 
     @staticmethod
     def read_flags_from_config(
@@ -274,6 +275,7 @@ class PytconfConf:
                         sys.exit(1)
             else:
                 self.show_help()
+
         data = FunctionData(
             function=do_help,
             name="help",
@@ -311,6 +313,7 @@ class PytconfConf:
                     if not found:
                         for f in self.functions:
                             print(f)
+
         data = FunctionData(
             function=do_complete,
             name="complete",
@@ -410,9 +413,7 @@ class PytconfConf:
                         more = args.pop(0)
                         flags[real] = more
                     else:
-                        errors.add_error(
-                            f"argument [{real}] needs a follow-up argument"
-                        )
+                        errors.add_error(f"argument [{real}] needs a follow-up argument")
                 else:
                     errors.add_error(f"can not parse argument [{real}]")
             else:

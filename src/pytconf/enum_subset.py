@@ -17,7 +17,6 @@ if TYPE_CHECKING:
 
 
 class EnumSubset:
-
     def __init__(self, enum_type: type[Enum], list_of_values: Iterable[Enum]) -> None:
         self.enum_type = enum_type
         # a list for now; an ordered set is what this should be (doc/TOFIX.md)
@@ -26,9 +25,7 @@ class EnumSubset:
             self.add(value)
 
     def add(self, enum_value: Enum) -> None:
-        assert (
-            enum_value in enum_value.__class__.__members__.values()
-        ), f"bad value {enum_value}"
+        assert enum_value in enum_value.__class__.__members__.values(), f"bad value {enum_value}"
         self.selected[enum_value] = None
 
     def delete(self, enum_value: Enum) -> None:
@@ -62,7 +59,10 @@ class EnumSubset:
 
 
 def g_from_enum_all(e: type[ExtendedEnum]) -> EnumSubset:
-    return EnumSubset(enum_type=e, list_of_values=e.get_list_of_all_values(),)
+    return EnumSubset(
+        enum_type=e,
+        list_of_values=e.get_list_of_all_values(),
+    )
 
 
 def g_from_string(e: type[Enum], s: str) -> EnumSubset:

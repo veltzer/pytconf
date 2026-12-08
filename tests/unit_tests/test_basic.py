@@ -24,22 +24,23 @@ class ConfigTotal(Config):
 
 
 def raise_value_error() -> None:
-    """ function that raises an error """
+    """function that raises an error"""
     raise ValueError("raised on purpose")
 
 
 class TestBasic(unittest.TestCase):
-    """ all basic tests """
+    """all basic tests"""
+
     def test_config_type(self) -> None:
-        """ test that configurtion type is the right type """
+        """test that configurtion type is the right type"""
         assert type(ConfigTotal.num) is int
 
     def test_config_value(self) -> None:
-        """ test the value of the config option """
+        """test the value of the config option"""
         assert ConfigTotal.num == 10
 
     def test_parsing(self) -> None:
-        """ test command line parser """
+        """test command line parser"""
         save = ConfigTotal.num
         data = FunctionData(
             name="foo",
@@ -56,7 +57,7 @@ class TestBasic(unittest.TestCase):
         ConfigTotal.num = save
 
     def test_command_running(self) -> None:
-        """ test that the right command is run """
+        """test that the right command is run"""
         data = FunctionData(
             name="foo",
             description="foobar",
@@ -68,7 +69,7 @@ class TestBasic(unittest.TestCase):
             config_arg_parse_and_launch(args=["foo"])
 
     def test_free_args(self) -> None:
-        """ test correct free argument parsing """
+        """test correct free argument parsing"""
         data = FunctionData(
             name="foo",
             description="foobar",

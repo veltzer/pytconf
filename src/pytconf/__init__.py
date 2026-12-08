@@ -1,4 +1,4 @@
-""" initialization of the condif module """
+"""initialization of the condif module"""
 
 from pytconf.config import (
     Config,

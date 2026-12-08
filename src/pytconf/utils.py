@@ -2,7 +2,6 @@
 Utils module for the pytconf project
 """
 
-
 from yattag import Doc
 
 
@@ -19,7 +18,8 @@ def noun(name: str, num: int) -> str:
 
 
 class HtmlGen:
-    """ html generator """
+    """html generator"""
+
     def __init__(self) -> None:
         document, tag, text, line = Doc().ttl()
         self.document = document
@@ -28,5 +28,5 @@ class HtmlGen:
         self.line = line
 
     def getvalue(self) -> str:
-        """ the generated html as a string """
+        """the generated html as a string"""
         return str(self.document.getvalue())

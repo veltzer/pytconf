@@ -2,7 +2,6 @@
 A collection of errors module
 """
 
-
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -14,6 +13,7 @@ class ErrorsCollector:
     This collector support two types of error. Regular errors and special errors
     Regular errors are the ones to be printed and carry the error_type = false.
     """
+
     def __init__(self) -> None:
         self._errors: list[str] = []
         self.do_help: bool = False
@@ -21,11 +21,11 @@ class ErrorsCollector:
         self.force_show_errors: bool = False
 
     def add_error(self, msg: str) -> None:
-        """ add an error """
+        """add an error"""
         self._errors.append(msg)
 
     def have_errors(self) -> bool:
-        """ do I have any erorrs """
+        """do I have any erorrs"""
         return len(self._errors) > 0
 
     def set_do_help(self) -> None:

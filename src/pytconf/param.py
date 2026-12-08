@@ -2,7 +2,6 @@
 Pytconf param types
 """
 
-
 import abc
 import typing
 from typing import Any, override
@@ -35,7 +34,7 @@ NO_HELP = "No help for this configuration option"
 
 
 class Unique:
-    """ A object with a unique value """
+    """A object with a unique value"""
 
 
 NO_DEFAULT = Unique()
@@ -59,27 +58,27 @@ class Param(abc.ABC):
         self.type_name = type_name
 
     def get_type_name(self) -> str | None:
-        """ get the type name of the current object """
+        """get the type name of the current object"""
         return self.type_name
 
     def collect(self) -> None:
-        """ collect the current object """
+        """collect the current object"""
         the_collector.add_data(self)
 
     @abc.abstractmethod
     def s2t(self, s: str) -> object:
-        """ translate string ot this type """
+        """translate string ot this type"""
 
     def s2t_generate_from_default(self, s: str) -> object:
-        """ generate object from default string """
+        """generate object from default string"""
         raise ValueError(f"we do not support generation from default [{s}]")
 
     @abc.abstractmethod
     def t2s(self, t: object) -> str:
-        """ translate self to string """
+        """translate self to string"""
 
     def more_help(self) -> str | None:
-        """ get more help """
+        """get more help"""
         return None
 
 
@@ -136,9 +135,7 @@ class ParamFilename(Param):
 
     def s2t(self, s: str):
         if self.suffixes is not None:
-            assert any(
-                s.endswith(x) for x in self.suffixes
-            ), "filename suffix is not accepted"
+            assert any(s.endswith(x) for x in self.suffixes), "filename suffix is not accepted"
         return s
 
     def t2s(self, t: Any) -> str:
@@ -221,10 +218,7 @@ class ParamEnumSubset(Param):
 
 class ParamChoice(Param):
     def __init__(
-        self,
-        help_string: str = NO_HELP,
-        default: str | Unique = NO_DEFAULT,
-        choice_list: list[str] | None = None
+        self, help_string: str = NO_HELP, default: str | Unique = NO_DEFAULT, choice_list: list[str] | None = None
     ) -> None:
         super().__init__(
             help_string=help_string,

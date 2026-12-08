@@ -15,9 +15,7 @@ class Registry:
 
     def register(self, config: type, name: str, data: Any) -> None:
         if name in self.names:
-            raise ValueError(
-                f"pytconf: name [{name}] appears more than once"
-            )
+            raise ValueError(f"pytconf: name [{name}] appears more than once")
         self.names.add(name)
         self.configs.add(config)
         if config not in self.config_names:
