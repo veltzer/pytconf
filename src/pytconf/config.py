@@ -365,8 +365,8 @@ class PytconfConf:
             if select.allow_free_args:
                 if select.min_free_args is not None and len(self.free_args) < select.min_free_args:
                     errors.add_error(f"too few free args - {select.min_free_args} required")
-                if select.max_free_args is not None and len(self.free_args) >= select.max_free_args:
-                    errors.add_error(f"too many free args - {select.max_free_args} required")
+                if select.max_free_args is not None and len(self.free_args) > select.max_free_args:
+                    errors.add_error(f"too many free args - at most {select.max_free_args} allowed")
             elif len(self.free_args) > 0:
                 all_free_args = ",".join(self.free_args)
                 errors.add_error(f"free args are not allowed [{all_free_args}]")
